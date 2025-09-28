@@ -1,6 +1,6 @@
 package br.edu.infnet.caiovincenzoprodutoapi.domain.model.deserializer;
 
-import br.edu.infnet.caiovincenzoprodutoapi.domain.model.ProdutoResponse;
+import br.edu.infnet.caiovincenzoprodutoapi.domain.model.OpenFoodProductResponse;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
@@ -8,14 +8,14 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 import java.io.IOException;
 
-public class ProdutoResponseDeserializer extends JsonDeserializer<ProdutoResponse> {
+public class OpenFoodProductResponseDesrializer extends JsonDeserializer<OpenFoodProductResponse> {
 
     @Override
-    public ProdutoResponse deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException {
+    public OpenFoodProductResponse deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException {
         JsonNode node = jp.getCodec().readTree(jp);
 
-        ProdutoResponse response = new ProdutoResponse();
-        response.setCode(node.get("code").asText());
+        OpenFoodProductResponse response = new OpenFoodProductResponse();
+        response.setCodigoDeBarras(node.get("code").asText());
 
         JsonNode product = node.get("product");
         if (product != null) {

@@ -1,17 +1,16 @@
 package br.edu.infnet.caiovincenzoprodutoapi.domain.model;
 
-import br.edu.infnet.caiovincenzoprodutoapi.domain.model.deserializer.ProdutoResponseDeserializer;
+import br.edu.infnet.caiovincenzoprodutoapi.domain.model.deserializer.OpenFoodProductResponseDesrializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
-@JsonDeserialize(using = ProdutoResponseDeserializer.class)
-public class ProdutoResponse {
+@JsonDeserialize(using = OpenFoodProductResponseDesrializer.class)
+public class OpenFoodProductResponse {
 
     private String nome;
     private String quantidade;
     private String unidade;
     private String marca;
     private String codigoDeBarras;
-    private String code;
 
     @Override
     public String toString() {
@@ -21,7 +20,6 @@ public class ProdutoResponse {
                 ", unidade='" + unidade + '\'' +
                 ", marca='" + marca + '\'' +
                 ", codigoDeBarras='" + codigoDeBarras + '\'' +
-                ", code='" + code + '\'' +
                 '}';
     }
 
@@ -65,12 +63,5 @@ public class ProdutoResponse {
         this.codigoDeBarras = codigoDeBarras;
     }
 
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
 
 }

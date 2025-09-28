@@ -1,24 +1,26 @@
 package br.edu.infnet.caiovincenzoprodutoapi;
 
 import br.edu.infnet.caiovincenzoprodutoapi.domain.clients.OpenFoodClient;
-import br.edu.infnet.caiovincenzoprodutoapi.domain.model.ProdutoResponse;
+import br.edu.infnet.caiovincenzoprodutoapi.domain.model.OpenFoodProductResponse;
+import br.edu.infnet.caiovincenzoprodutoapi.domain.model.Produto;
+import br.edu.infnet.caiovincenzoprodutoapi.domain.service.ProdutoService;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
 @Component
 public class ProdutoLoader implements ApplicationRunner {
-    private final OpenFoodClient openFoodClient;
+    private final ProdutoService produtoService;
 
-    public ProdutoLoader(OpenFoodClient openFoodClient) {
-        this.openFoodClient = openFoodClient;
+    public ProdutoLoader(ProdutoService produtoService) {
+        this.produtoService = produtoService;
     }
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
         String codigoDeBarras = "7896024761651";
-        ProdutoResponse produtoResponse = openFoodClient.obterProduto(codigoDeBarras);
+        Produto produto = produtoService.obterProdutoPorCodigoDeBarras(codigoDeBarras);
 
-        System.out.println(produtoResponse);
+        System.out.println(produto);
     }
 }

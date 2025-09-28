@@ -1,6 +1,6 @@
 package br.edu.infnet.caiovincenzoprodutoapi.domain.clients;
 
-import br.edu.infnet.caiovincenzoprodutoapi.domain.model.ProdutoResponse;
+import br.edu.infnet.caiovincenzoprodutoapi.domain.model.OpenFoodProductResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -9,5 +9,5 @@ import org.springframework.web.bind.annotation.PathVariable;
 public interface OpenFoodClient {
 
     @GetMapping("/product/{codigoDeBarras}.json")
-    ProdutoResponse obterProduto(@PathVariable String codigoDeBarras);
+    OpenFoodProductResponse obterProduto(@PathVariable String codigoDeBarras);
 }
